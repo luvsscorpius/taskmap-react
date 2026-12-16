@@ -1,3 +1,10 @@
+## [1.35.5](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.4...v1.35.5) (2026-12-16)
+
+
+### Bug Fixes
+
+* **fix:** npm token ([b677530](https://github.com/luvsscorpius/taskmap-react/commit/b67753093e701d50f1882d380a74e6221b1fbc08))
+
 ## [1.35.4](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.3...v1.35.4) (2026-12-16)
 
 

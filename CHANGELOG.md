@@ -1,3 +1,10 @@
+# [1.35.0](https://github.com/luvsscorpius/taskmap-react/compare/v1.34.2...v1.35.0) (2026-12-16)
+
+
+### Features
+
+* **doc:** updating semantic release ([84ea43f](https://github.com/luvsscorpius/taskmap-react/commit/84ea43f8c779a2fe71b5080b327e20542970a756))
+
 ## [1.34.2](https://github.com/luvsscorpius/taskmap-react/compare/v1.34.1...v1.34.2) (2025-06-29)
 
 

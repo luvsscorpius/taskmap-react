@@ -1,11 +1,11 @@
-import React, { useContext, useRef, useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { TaskContext } from '../../Context/Context'
 import * as T from './Styles'
 import { Trash, Pencil, CaretLeft, CaretRight } from 'phosphor-react'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import ReactPaginate from 'react-paginate'
-import { Header, Navbar } from '../../Components/Header/Header'
+import { Header } from '../../Components/Header/Header'
 
 export const Taskview = () => {
   const { user, addTask, tasks, setTasks, deleteTask } = useContext(TaskContext)

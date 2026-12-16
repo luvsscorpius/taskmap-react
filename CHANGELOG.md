@@ -1,3 +1,10 @@
+## [1.35.4](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.3...v1.35.4) (2026-12-16)
+
+
+### Bug Fixes
+
+* **fix:** backend mongo ([2d74070](https://github.com/luvsscorpius/taskmap-react/commit/2d7407091ce69ebc4ece41788d3949785d42b3fd))
+
 ## [1.35.3](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.2...v1.35.3) (2026-12-16)
 
 

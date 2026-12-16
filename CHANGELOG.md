@@ -1,3 +1,10 @@
+## [1.35.6](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.5...v1.35.6) (2026-12-16)
+
+
+### Bug Fixes
+
+* **fix:** mongo ([c639fb7](https://github.com/luvsscorpius/taskmap-react/commit/c639fb75dd18ede6d213e91c73e4ad18e46be8df))
+
 ## [1.35.5](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.4...v1.35.5) (2026-12-16)
 
 

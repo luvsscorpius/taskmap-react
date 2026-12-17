@@ -4,11 +4,24 @@ const cors = require('cors')
 require('./config/db')
 const app = express()
 
-app.use(express.json())
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://luvsscorpius.github.io'
+]
+
 app.use(cors({
-    origin: 'https://luvsscorpius.github.io',
-    credentials: true
-}));
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true)
+    } else {
+      callback(new Error('Origem não permitida pelo CORS'))
+    }
+  },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}))
+
+app.use(express.json())
 
 // Importando as middlewares
 const logger = require('./Middlewares/Log.middleware')

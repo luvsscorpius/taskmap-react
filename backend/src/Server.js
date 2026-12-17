@@ -1,13 +1,15 @@
-// Criando o servidor
-const express = require('express')
-const cors = require('cors')
-require('./config/db')
-const app = express()
+const express = require('express');
+const cors = require('cors');
+const app = express();
 
-const allowedOrigins = [
-  'http://localhost:3000',
-  'https://luvsscorpius.github.io'
-]
+app.use(cors({
+  origin: 'https://luvsscorpius.github.io', // Allow your GitHub Pages frontend
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  credentials: true // Include if you use cookies or auth headers
+}));
+
+// Handle preflight requests
+app.options('*', cors());
 
 app.use(cors({
   origin: function (origin, callback) {

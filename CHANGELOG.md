@@ -1,3 +1,10 @@
+## [1.35.9](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.8...v1.35.9) (2026-12-17)
+
+
+### Bug Fixes
+
+* **fix:** axios ([13488ce](https://github.com/luvsscorpius/taskmap-react/commit/13488cef6afd830f0b73be6ee294892c3b4c454a))
+
 ## [1.35.8](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.7...v1.35.8) (2026-12-17)
 
 

@@ -1,3 +1,10 @@
+## [1.35.10](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.9...v1.35.10) (2026-12-17)
+
+
+### Bug Fixes
+
+* **backend:** fixing ([91ffbf4](https://github.com/luvsscorpius/taskmap-react/commit/91ffbf409ab2c5f2c0c212977a82cb28b0b27e8a))
+
 ## [1.35.9](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.8...v1.35.9) (2026-12-17)
 
 

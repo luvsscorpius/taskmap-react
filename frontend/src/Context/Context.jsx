@@ -13,12 +13,11 @@ import { jwtDecode } from 'jwt-decode'
 export const TaskContext = createContext(null)
 
 export const Context = ({ children }) => {
-  const [user, setUser] = useState(sessionStorage.getItem('@Auth:user'))
+  const [user, setUser] = useState(sessionStorage.getItem('@Auth:user') ? JSON.parse(sessionStorage.getItem('@Auth:user')) : null)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   // Toggle button
   const [theme, setTheme] = useState('light')
-
   // Tasks
   const [tasks, setTasks] = useState([])
 

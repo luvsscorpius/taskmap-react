@@ -5,7 +5,10 @@ require('./config/db')
 const app = express()
 
 app.use(express.json())
-app.use(cors());
+app.use(cors({
+    origin: 'https://luvsscorpius.github.io',
+    credentials: true
+}));
 
 // Importando as middlewares
 const logger = require('./Middlewares/Log.middleware')

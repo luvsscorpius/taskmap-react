@@ -1,6 +1,8 @@
-const express = require('express');
-const cors = require('cors');
-const app = express();
+// Criando o servidor
+const express = require('express')
+const cors = require('cors')
+require('./config/db')
+const app = express()
 
 app.use(cors({
   origin: 'https://luvsscorpius.github.io', // Allow your GitHub Pages frontend
@@ -10,18 +12,6 @@ app.use(cors({
 
 // Handle preflight requests
 app.options('*', cors());
-
-app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true)
-    } else {
-      callback(new Error('Origem não permitida pelo CORS'))
-    }
-  },
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
-}))
 
 app.use(express.json())
 

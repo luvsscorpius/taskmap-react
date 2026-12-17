@@ -52,8 +52,6 @@ export const Context = ({ children }) => {
         sessionStorage.setItem('@Auth:token', response.data[0].token)
         sessionStorage.setItem('@Auth:user', JSON.stringify(response.data[0]))
 
-        console.log(axios.defaults.headers.common["Authorization"])
-
         sessionStorage.setItem('tasks', JSON.stringify(response.data[0].tasks))
         const tasks = response.data[0].tasks
         setTasks(tasks)
@@ -124,7 +122,7 @@ export const Context = ({ children }) => {
     console.log(novaTask)
 
     try {
-      await axios.put(`https://taskmap-react.vercel.app/addTask/${user._id}`, novaTask, {
+      await axios.put(`https://taskmap-react.vercel.app/addTask/${user[0]._id}`, novaTask, {
         headers: { 'Content-Type': 'application/json' }
       })
         .then(res => {

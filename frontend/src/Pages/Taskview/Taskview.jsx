@@ -94,7 +94,7 @@ export const Taskview = () => {
     if (e.key === 'Enter') {
       // Utilizando esse endPoint para atualizar a tarefa
       try {
-        await axios.put(`https://taskmap-react-daji.vercel.app/updateTasksInfo/${user._id === undefined ? user[0]._id : user._id}`, updatedTask, {
+        await axios.put(`https://taskmap-react.vercel.app/updateTasksInfo/${user._id === undefined ? user[0]._id : user._id}`, updatedTask, {
           headers: { 'Content-Type': 'application/json' }
         })
           .then(res => {

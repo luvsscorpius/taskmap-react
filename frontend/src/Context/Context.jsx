@@ -34,6 +34,8 @@ export const Context = ({ children }) => {
   const handleLogin = async (e) => {
     e.preventDefault()
 
+    console.log(email, password)
+
     // Fazer a chamada da api do backend 
     try {
       const response = await axios.post("https://taskmap-react.vercel.app/login", ({ email, password }))
@@ -118,6 +120,8 @@ export const Context = ({ children }) => {
 
   const addTask = async (e, novaTask) => {
     e.preventDefault()
+
+    console.log(novaTask)
 
     try {
       await axios.put(`https://taskmap-react.vercel.app/addTask/${user._id === undefined ? user[0]._id : user._id}`, novaTask, {

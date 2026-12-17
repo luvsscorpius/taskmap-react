@@ -1,3 +1,10 @@
+## [1.35.13](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.12...v1.35.13) (2026-12-17)
+
+
+### Bug Fixes
+
+* **fix:** fixing cors ([0a54252](https://github.com/luvsscorpius/taskmap-react/commit/0a542526230fc66165bf1401293a57f5f743a904))
+
 ## [1.35.12](https://github.com/luvsscorpius/taskmap-react/compare/v1.35.11...v1.35.12) (2026-12-17)
 
 

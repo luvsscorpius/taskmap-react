@@ -23,6 +23,8 @@ export const Context = ({ children }) => {
 
   console.log(user)
 
+  //teste
+
   // Tasks
   const [tasks, setTasks] = useState([])
 

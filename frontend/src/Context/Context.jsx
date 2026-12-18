@@ -21,8 +21,6 @@ export const Context = ({ children }) => {
   // Toggle button
   const [theme, setTheme] = useState('light')
 
-  console.log(user)
-
   //teste
 
   // Tasks
@@ -65,6 +63,8 @@ export const Context = ({ children }) => {
         setTasks(tasks)
 
         navigate('/taskview')
+
+        console.log(user)
 
         setTheme(response.data.theme)
       }

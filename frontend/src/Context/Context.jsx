@@ -21,6 +21,8 @@ export const Context = ({ children }) => {
   // Toggle button
   const [theme, setTheme] = useState('light')
 
+  console.log(user)
+
   // Tasks
   const [tasks, setTasks] = useState([])
 

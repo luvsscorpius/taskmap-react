@@ -124,7 +124,7 @@ export const Context = ({ children }) => {
     e.preventDefault()
 
     try {
-      await axios.put(`https://taskmap-react.vercel.app/addTask/${user[0]._id}`, novaTask, {
+      await axios.put(`https://taskmap-react.vercel.app/addTask/${user._id}`, novaTask, {
         headers: { 'Content-Type': 'application/json' }
       })
         .then(res => {

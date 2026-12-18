@@ -5,7 +5,7 @@ require('./config/db')
 const app = express()
 
 app.use(cors({
-  origin: 'https://luvsscorpius.github.io/', // Allow your GitHub Pages frontend
+  origin: 'https://luvsscorpius.github.io', // Allow your GitHub Pages frontend
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   credentials: true // Include if you use cookies or auth headers
 }));

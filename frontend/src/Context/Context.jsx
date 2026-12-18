@@ -12,8 +12,10 @@ import { jwtDecode } from 'jwt-decode'
 
 export const TaskContext = createContext(null)
 
+// terw
+
 export const Context = ({ children }) => {
-  const [user, setUser] = useState(JSON.parse(sessionStorage.getItem('@Auth:user')))
+  const [user, setUser] = useState(sessionStorage.getItem('@Auth:user'))
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   // Toggle button
@@ -34,7 +36,7 @@ export const Context = ({ children }) => {
   const handleLogin = async (e) => {
     e.preventDefault()
 
-    //teste
+    //
 
     // Fazer a chamada da api do backend 
     try {
@@ -122,7 +124,7 @@ export const Context = ({ children }) => {
     e.preventDefault()
 
     try {
-      await axios.put(`https://taskmap-react.vercel.app/addTask/${user._id}`, novaTask, {
+      await axios.put(`https://taskmap-react.vercel.app/addTask/${user[0]._id}`, novaTask, {
         headers: { 'Content-Type': 'application/json' }
       })
         .then(res => {

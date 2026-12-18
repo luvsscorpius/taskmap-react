@@ -169,6 +169,8 @@ export const Taskview = () => {
           activeClassName={'active'} // Classe para quando o item for clicado
           pageClassName={'page-item'} // Classe para cada item de página
         />
+
+        //teste
       </T.contents>
     </T.component>
     </>

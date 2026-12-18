@@ -13,11 +13,12 @@ import { jwtDecode } from 'jwt-decode'
 export const TaskContext = createContext(null)
 
 export const Context = ({ children }) => {
-  const [user, setUser] = useState(sessionStorage.getItem('@Auth:user') ? JSON.parse(sessionStorage.getItem('@Auth:user')) : null)
+  const [user, setUser] = useState(sessionStorage.getItem('@Auth:user'))
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   // Toggle button
   const [theme, setTheme] = useState('light')
+
   // Tasks
   const [tasks, setTasks] = useState([])
 
@@ -32,8 +33,6 @@ export const Context = ({ children }) => {
 
   const handleLogin = async (e) => {
     e.preventDefault()
-
-    console.log(email, password)
 
     // Fazer a chamada da api do backend 
     try {
@@ -50,6 +49,8 @@ export const Context = ({ children }) => {
         axios.defaults.headers.common["Authorization"] = `Bearer ${token}`
         sessionStorage.setItem('@Auth:token', response.data[0].token)
         sessionStorage.setItem('@Auth:user', JSON.stringify(response.data[0]))
+
+        console.log(axios.defaults.headers.common["Authorization"])
 
         sessionStorage.setItem('tasks', JSON.stringify(response.data[0].tasks))
         const tasks = response.data[0].tasks
@@ -118,10 +119,8 @@ export const Context = ({ children }) => {
   const addTask = async (e, novaTask) => {
     e.preventDefault()
 
-    console.log(novaTask)
-
     try {
-      await axios.put(`https://taskmap-react.vercel.app/addTask/${user[0]._id}`, novaTask, {
+      await axios.put(`https://taskmap-react.vercel.app/addTask/${user._id}`, novaTask, {
         headers: { 'Content-Type': 'application/json' }
       })
         .then(res => {
@@ -223,7 +222,7 @@ export const Context = ({ children }) => {
     } else {
       try {
         const userInfo = user[0] || user
-        await axios.put(`https://taskmap-react.vercel.app/updateTheme/${user._id === undefined ? user[0]._id : user._id}`, user === undefined ? userInfo : user, {
+        await axios.put(`https://taskmap-react.vercel.app/updateTheme/${user._id}`, user === undefined ? userInfo : user, {
           headers: { 'Content-Type': 'application/json' }
         })
           .then(res => {

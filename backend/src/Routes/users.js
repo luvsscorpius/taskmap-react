@@ -8,6 +8,7 @@ router.get('/', async (req, res) => {
         const db = await Mongo()
         const collection = await db.collection('usuarios').find({}).toArray()
         console.log(collection)
+        
         res.json(collection)
     } catch (error) {
         res.status(401).json({message: 'Erro'})

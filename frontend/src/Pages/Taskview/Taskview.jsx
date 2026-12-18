@@ -22,8 +22,6 @@ export const Taskview = () => {
     setCurrentPage(selected)
   }
 
-  console.log(user.name)
-
   // O offset é um indice que aponta para o primeiro elemento que deve ser exibido na página atual. Ele é calculado multiplicando o número da página atual pelo numero de itens da página por exemplo na primeira pagina so teram 10 itens e a próxima página começara pelo item 11.
   const offset = currentPage * itemsPerPage;
   //currentPageData é um novo array que contém os dados a serem exibidos na página atual.
@@ -91,12 +89,13 @@ export const Taskview = () => {
       if (task.id === taskId) {
         setUpdatedTask(task)
       }
-    })
+    })  
+
 
     if (e.key === 'Enter') {
       // Utilizando esse endPoint para atualizar a tarefa
       try {
-        await axios.put(`https://taskmap-react.vercel.app/updateTasksInfo/${user._id}`, updatedTask, {
+        await axios.put(`https://taskmap-react.vercel.app/updateTasksInfo/${user[0]._id || user._id}`, updatedTask, {
           headers: { 'Content-Type': 'application/json' }
         })
           .then(res => {
@@ -133,7 +132,7 @@ export const Taskview = () => {
     <T.component>
       <T.contents>
         <T.title> <h2>TODO LIST</h2>
-          <p>Olá {user[0].name}! Seja bem-vindo(a) de volta!</p>
+          <p>Olá {user.name ||user[0].name}! Seja bem-vindo(a) de volta!</p>
         </T.title>
 
         <T.inputsContent>
@@ -171,8 +170,6 @@ export const Taskview = () => {
           activeClassName={'active'} // Classe para quando o item for clicado
           pageClassName={'page-item'} // Classe para cada item de página
         />
-
-        //teste
       </T.contents>
     </T.component>
     </>

@@ -15,7 +15,7 @@ export const TaskContext = createContext(null)
 // terw
 
 export const Context = ({ children }) => {
-    const [user, setUser] = useState(sessionStorage.getItem('@Auth:user'))
+  const [user, setUser] = useState(sessionStorage.getItem('@Auth:user'))
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   // Toggle button
@@ -42,7 +42,9 @@ export const Context = ({ children }) => {
 
     // Fazer a chamada da api do backend 
     try {
-      const response = await axios.post("https://taskmap-react.vercel.app/login", ({ email, password }))
+       const response = await axios.post(`https://taskmap-react.vercel.app/login`, JSON.stringify({ email, password }), {
+          headers: { 'Content-Type': 'application/json' }
+        })
 
       if (response.data.error) {
         toast.error(response.data.error)
@@ -51,7 +53,7 @@ export const Context = ({ children }) => {
         const token = response.data[0].token
 
         // Using JSON.stringify to stop error [object object]
-        setUser(JSON.stringify(response.data[0]))
+        setUser(response.data[0])
         axios.defaults.headers.common["Authorization"] = `Bearer ${token}`
         sessionStorage.setItem('@Auth:token', response.data[0].token)
         sessionStorage.setItem('@Auth:user', JSON.stringify(response.data[0]))
@@ -80,9 +82,6 @@ export const Context = ({ children }) => {
       }
     }
   }
-
-
-
   ///fsd
 
   //Usando o useEffect para manter o usuário logado, juntamente com as tarefas desse usuário

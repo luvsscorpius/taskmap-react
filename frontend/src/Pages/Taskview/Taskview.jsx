@@ -124,6 +124,8 @@ export const Taskview = () => {
     input.value = ""
   }
 
+    console.log(user)
+
   return (
     <>
     <Header/>

@@ -22,6 +22,8 @@ export const Taskview = () => {
     setCurrentPage(selected)
   }
 
+  console.log(user.name)
+
   // O offset é um indice que aponta para o primeiro elemento que deve ser exibido na página atual. Ele é calculado multiplicando o número da página atual pelo numero de itens da página por exemplo na primeira pagina so teram 10 itens e a próxima página começara pelo item 11.
   const offset = currentPage * itemsPerPage;
   //currentPageData é um novo array que contém os dados a serem exibidos na página atual.

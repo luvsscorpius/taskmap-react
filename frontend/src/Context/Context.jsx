@@ -15,11 +15,7 @@ export const TaskContext = createContext(null)
 // terw
 
 export const Context = ({ children }) => {
-  const [user, setUser] = useState(sessionStorage.getItem('@Auth:user'))
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  // Toggle button
-  const [theme, setTheme] = useState('light')
+
 
   //teste
 
@@ -64,8 +60,6 @@ export const Context = ({ children }) => {
 
         navigate('/taskview')
 
-        console.log(user)
-
         setTheme(response.data.theme)
       }
 
@@ -82,6 +76,14 @@ export const Context = ({ children }) => {
       }
     }
   }
+
+    const [user, setUser] = useState(sessionStorage.getItem('@Auth:user'))
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  // Toggle button
+  const [theme, setTheme] = useState('light')
+
+  ///fsd
 
   //Usando o useEffect para manter o usuário logado, juntamente com as tarefas desse usuário
   useEffect(() => {

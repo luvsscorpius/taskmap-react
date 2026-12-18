@@ -13,7 +13,7 @@ import { jwtDecode } from 'jwt-decode'
 export const TaskContext = createContext(null)
 
 export const Context = ({ children }) => {
-  const [user, setUser] = useState(sessionStorage.getItem('@Auth:user'))
+  const [user, setUser] = useState(JSON.parse(sessionStorage.getItem('@Auth:user')))
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   // Toggle button
@@ -33,6 +33,8 @@ export const Context = ({ children }) => {
 
   const handleLogin = async (e) => {
     e.preventDefault()
+
+    //teste
 
     // Fazer a chamada da api do backend 
     try {

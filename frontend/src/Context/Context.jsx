@@ -15,7 +15,11 @@ export const TaskContext = createContext(null)
 // terw
 
 export const Context = ({ children }) => {
-
+    const [user, setUser] = useState(sessionStorage.getItem('@Auth:user'))
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  // Toggle button
+  const [theme, setTheme] = useState('light')
 
   //teste
 
@@ -77,11 +81,7 @@ export const Context = ({ children }) => {
     }
   }
 
-    const [user, setUser] = useState(sessionStorage.getItem('@Auth:user'))
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  // Toggle button
-  const [theme, setTheme] = useState('light')
+
 
   ///fsd
 

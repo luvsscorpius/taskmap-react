@@ -126,9 +126,6 @@ export const Taskview = () => {
     console.log(user)
 
   return (
-    <>
-    <Header/>
-
     <T.component>
       <T.contents>
         <T.title> <h2>TODO LIST</h2>
@@ -172,6 +169,5 @@ export const Taskview = () => {
         />
       </T.contents>
     </T.component>
-    </>
   )
 }

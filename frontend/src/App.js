@@ -6,6 +6,8 @@ import { Taskview } from './Pages/Taskview/Taskview';
 import { ToastContainer } from 'react-toastify';
 import "react-toastify/dist/ReactToastify.css"
 import { ButtonTheme } from './Components/ToggleThemeButton/Button';
+import { Home } from './Pages/Home/Home';
+import { Header } from './Components/Header/Header';
 
 function App() {
 
@@ -14,8 +16,10 @@ function App() {
       <ToastContainer autoClose={3000} className="toast-container" />
       <Router>
         <Context>
+          <Header />
           <Routes>
-            <Route path='/' element={<Login />} />
+            <Route path='/' element={<Home />} />
+            <Route path='/login' element={<Login />} />
             <Route path='/register' element={<Register />} />
             <Route path='/taskview' element={<Taskview />} />
           </Routes>

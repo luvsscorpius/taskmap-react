@@ -1,31 +1,38 @@
+const brand = {
+    navy: '#263169',      // cor principal no tema claro
+    navyLight: '#4A5BB5', // mesma família, visível no fundo escuro
+}
+
 export const lightTheme = {
     colors: {
-        inputfocus: '#75E4DE',
+        inputfocus: brand.navyLight,
         fontcolor: '#323232',
-        fontcolorsub: '#666',
-        bgcolor: '#fff',
-        maincolor: '#323232',
-        bgcoloritens: '#fff',
-        content: '#eee',
-        taskinfo: '#fff',
-        btnColor: '#263169',
-        inputColor: '#263169',
-        headerFontColor: '#fff',
+        fontcolorsub: '#666666',
+        bgcolor: '#FFFFFF',
+        maincolor: brand.navy,
+        bgcoloritens: '#FFFFFF',
+        content: '#F5F5F5',
+        taskinfo: '#FFFFFF',
+        btnColor: brand.navy,
+        inputColor: brand.navy,
+        headerFontColor: '#FFFFFF',
+        border: '#E4E4E4',
     }
 }
 
 export const darkTheme = {
     colors: {
-        inputfocus: '#75E4DE',
-        fontcolor: '#fff', 
-        fontcolorsub: '#fff', 
+        inputfocus: '#8C9BE8',
+        fontcolor: '#F2F2F2',
+        fontcolorsub: '#B8B8B8',
         bgcolor: '#121212',
-        maincolor: '#263169', 
-        bgcoloritens: '#1E1E1E', 
+        maincolor: brand.navyLight,
+        bgcoloritens: '#1E1E1E',
         content: '#121212',
-        taskinfo: '#263169',
-        btnColor: '#263169',
-        inputColor: '#ccc',
-        headerFontColor: '#fff',
+        taskinfo: '#1E1E1E',
+        btnColor: brand.navyLight,
+        inputColor: '#CCCCCC',
+        headerFontColor: '#FFFFFF',
+        border: '#333333',
     }
 }

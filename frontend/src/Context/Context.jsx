@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { ThemeProvider } from 'styled-components'
 import { darkTheme, lightTheme } from '../Components/Themes'
-import { GlobalStyle } from '../Pages/Home/Styles'
+import { GlobalStyle } from '../Pages/Login/Styles'
 import { Icon } from 'react-icons-kit';
 import { eyeOff } from 'react-icons-kit/feather/eyeOff';
 import { eye } from 'react-icons-kit/feather/eye'
@@ -42,7 +42,7 @@ export const Context = ({ children }) => {
 
     // Fazer a chamada da api do backend 
     try {
-       const response = await axios.post(`https://taskmap-react.vercel.app/login`, JSON.stringify({ email, password }), {
+       const response = await axios.post(`http://localhost:2000/login`, JSON.stringify({ email, password }), {
           headers: { 'Content-Type': 'application/json' }
         })
 
@@ -97,7 +97,7 @@ export const Context = ({ children }) => {
             axios.defaults.headers.common["Authorization"] = `Bearer ${token}`
           }
 
-          const dataResponse = await axios.get(`https://taskmap-react.vercel.app/tasks/${user}`, {
+          const dataResponse = await axios.get(`http://localhost:2000/tasks/${user}`, {
             headers: { 'Content-Type': 'application/json' }
           })
 
@@ -129,7 +129,7 @@ export const Context = ({ children }) => {
     e.preventDefault()
 
     try {
-      await axios.put(`https://taskmap-react.vercel.app/addTask/${user._id}`, novaTask, {
+      await axios.put(`http://localhost:2000/addTask/${user._id}`, novaTask, {
         headers: { 'Content-Type': 'application/json' }
       })
         .then(res => {
@@ -169,7 +169,7 @@ export const Context = ({ children }) => {
       const user = { name: nome, email: email, password: senha, theme: theme, tasks: [] }
 
       try {
-        await axios.post(`https://taskmap-react.vercel.app/createUser`, JSON.stringify(user), {
+        await axios.post(`http://localhost:2000/createUser`, JSON.stringify(user), {
           headers: { 'Content-Type': 'application/json' }
         })
         toast.success('Usuário cadastrado com sucesso', {
@@ -195,7 +195,7 @@ export const Context = ({ children }) => {
     }
 
     try {
-      await axios.delete(`https://taskmap-react.vercel.app/deleteTask/${JSON.stringify(userInfo)}`, {
+      await axios.delete(`http://localhost:2000/deleteTask/${JSON.stringify(userInfo)}`, {
         headers: { 'Content-Type': 'application/json' }
       })
         .then(res => {
@@ -231,7 +231,7 @@ export const Context = ({ children }) => {
     } else {
       try {
         const userInfo = user[0] || user
-        await axios.put(`https://taskmap-react.vercel.app/updateTheme/${user._id}`, user === undefined ? userInfo : user, {
+        await axios.put(`http://localhost:2000/updateTheme/${user._id}`, user === undefined ? userInfo : user, {
           headers: { 'Content-Type': 'application/json' }
         })
           .then(res => {

@@ -4,7 +4,7 @@ import logo from '../../assets/logo.png'
 import { Link } from 'react-router-dom'
 import { TaskContext } from '../../Context/Context'
 
-export const Home = () => {
+export const Login = () => {
   const {handleLogin, setEmail, setPassword, Icon, icon, setIcon, eyeOff, eye, type, setType} = useContext(TaskContext)
 
   const handleToggle = () => {

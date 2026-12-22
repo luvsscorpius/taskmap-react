@@ -2,13 +2,35 @@ import styled from "styled-components";
 
 export const Header = styled.header`
     background-color: ${(props) => props.theme.colors.maincolor};
-    height: 50px;
+    height: 100px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-direction: row;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
     position: relative;
+
+    .menuicon, .logouticon {
+        &:hover {
+            opacity: 0.8;
+            cursor: pointer;
+        }  
+    }
+
+    @media (min-width: 1024px) {    
+        position: fixed;
+        width: 100%;
+        z-index: 100000;
+        display: flex;  
+        flex-direction: row;
+        align-items: center;
+        padding: 0 20px;
+        
+        .menuicon, .logouticon {
+            display: none;
+        }
+    }
+
 `
 
 export const nav = styled.nav`
@@ -16,9 +38,9 @@ export const nav = styled.nav`
     top: 0px;
     right: 0px;
     width: 50%;
-    height: 100vh;
+    height: 300px;
     border-radius: 10px 0 0 10px;
-    background-color: ${({ theme }) => theme.colors.bgcoloritens};
+    background-color: ${({ theme }) => theme.colors.maincolor};
     box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px 2px;
     overflow: hidden;
     z-index: 10000;
@@ -29,6 +51,12 @@ export const nav = styled.nav`
 
     .closeIcon {
         padding: 5px;
+        color: ${(props) => props.theme.colors.headerFontColor};
+
+        &:hover {
+            opacity: 0.8;
+            cursor: pointer;
+        }  
     }
 
     hr {
@@ -42,19 +70,84 @@ export const nav = styled.nav`
     ul {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         width: 100%;
-        justify-content: flex-start;  
-        height: 100vh;
+        justify-content: center;  
+        height: 100%;
   
         li {
             list-style: none;
             padding: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         
             a {
                 text-decoration: none;
-                color: ${(props) => props.theme.colors.fontcolor};
+                color: ${(props) => props.theme.colors.headerFontColor};
                 width: 100%;
+                font-size: 16px;
+                font-weight: bold;
+            }
+
+            .icon {
+                color: ${(props) => props.theme.colors.headerFontColor};
+            }
+        }
+
+        li:hover {
+            opacity: 0.9;
+            cursor: pointer;
+        }   
+    }
+
+    @media (min-width: 1024px) {
+        position: static;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        opacity: 1;
+        max-height: none;
+        background: transparent;
+        box-shadow: none;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+
+        transform: ${({ open }) => (open ? "translateX(100%)" : "translateX(0)")};
+        opacity: ${({ open }) => (open ? "0" : "1")};
+
+        .closeIcon, hr {
+            display: none;
+        }
+
+        ul {
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 50px;
+            width: 100%;
+
+        li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        
+                a {
+                    text-decoration: none;
+                    color: ${(props) => props.theme.colors.headerFontColor};
+                    width: 100%;
+                    font-size: 18px;
+                    font-weight: bold;
+                }
+
+                .icon {
+                    display: none;
+                    color: ${(props) => props.theme.colors.headerFontColor};
+                }
             }
         }
     }
@@ -71,6 +164,11 @@ export const logoContent = styled.div`
      font-size: 1.5rem;
      color: ${(props) => props.theme.colors.headerFontColor}
     }
+
+    @media (min-width: 1024px) {
+        width: 10%;
+        justify-content: start;
+    }
 `
 
 export const iconsContent = styled.div`
@@ -81,11 +179,15 @@ export const iconsContent = styled.div`
     padding: 10px;
 
     .logouticon, .menuicon {
-        color: ${(props) => props.theme.colors.headerFontColor}
+        color: ${(props) => props.theme.colors.headerFontColor};
     }
 
     .logouticon:hover {
         opacity: 0.9;
         cursor: pointer;
     }
+
+    @media (min-width: 1024px) {    
+        display: none;
+    } 
 `

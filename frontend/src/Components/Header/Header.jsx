@@ -29,26 +29,26 @@ export const Header = () => {
 
       <H.nav open={open}>
         <div className="closeIcon">
-              <IoClose size={32} onClick={() => setOpen(!open)} /> 
+          <IoClose size={32} onClick={() => setOpen(!open)} />
         </div>
 
-    <hr />
+        <hr />
 
         <ul>
           <li>
-            <IoHomeSharp size={25} />
+            <IoHomeSharp size={25} className="icon" />
             <a href="/">Início</a>
-            </li>
+          </li>
           <li>
-            <AiFillQuestionCircle size={25} />
+            <AiFillQuestionCircle size={25} className="icon" />
             <a href="/#">Como funciona</a>
           </li>
           <li>
-            <FcAbout size={25} />
+            <FcAbout size={25} className="icon" />
             <a href="/sobre">Sobre o projeto</a>
           </li>
           <li>
-            <FaUserCircle size={25} />
+            <FaUserCircle size={25} className="icon" />
             <a href="/login">Entrar</a>
           </li>
         </ul>

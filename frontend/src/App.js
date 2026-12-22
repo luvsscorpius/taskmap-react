@@ -17,13 +17,13 @@ function App() {
       <Router>
         <Context>
           <Header />
+          <ButtonTheme />
           <Routes>
             <Route path='/' element={<Home />} />
             <Route path='/login' element={<Login />} />
             <Route path='/register' element={<Register />} />
             <Route path='/taskview' element={<Taskview />} />
           </Routes>
-          <ButtonTheme />
         </Context>
       </Router>
     </>

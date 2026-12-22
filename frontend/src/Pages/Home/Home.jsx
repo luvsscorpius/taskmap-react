@@ -1,9 +1,10 @@
 import React from 'react'
+import * as H from './Styles'
 
 export const Home = () => {
   return (
-    <div>
+    <H.home>
       teste
-    </div>
+    </H.home>
   )
 }

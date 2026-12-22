@@ -1,11 +1,13 @@
 import styled from "styled-components";
 
 export const buttonContent = styled.div`
-    position: relative;
+    position: fixed;
     display: inline-block;
     width: 60px;
     height: 30px;
     margin: 10px;
+    top: 600px;
+    left: 93vw;
 
     input {
         position: absolute;
@@ -14,7 +16,7 @@ export const buttonContent = styled.div`
         height: 100%;
         top: 0;
         left: 0;
-        z-index: 2; // Tendo certeza que o input está em cima do slider
+        z-index: 1000; // Tendo certeza que o input está em cima do slider
         cursor: pointer;
     }
 

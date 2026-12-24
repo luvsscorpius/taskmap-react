@@ -18,7 +18,7 @@ export const Header = styled.header`
     }
 
     @media (min-width: 1024px) {    
-        position: fixed;
+        position: static;
         width: 100%;
         z-index: 100000;
         display: flex;  

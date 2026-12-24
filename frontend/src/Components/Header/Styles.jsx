@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const Header = styled.header`
     background-color: ${(props) => props.theme.colors.maincolor};
-    height: 100px;
+    height: 80px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -18,13 +18,15 @@ export const Header = styled.header`
     }
 
     @media (min-width: 1024px) {    
-        position: static;
-        width: 100%;
+        position: relative;
+        width: 90%;
         z-index: 100000;
         display: flex;  
         flex-direction: row;
         align-items: center;
         padding: 0 20px;
+        border-radius: 0px 0px 20px 20px;
+        margin: 0 auto;
         
         .menuicon, .logouticon {
             display: none;
@@ -34,9 +36,9 @@ export const Header = styled.header`
 `
 
 export const nav = styled.nav`
-    position: absolute;
+    position: fixed;
     top: 0px;
-    right: 0px;
+    right: ${({ open }) => (open ? "0" : "-280px")};
     width: 50%;
     height: 300px;
     border-radius: 10px 0 0 10px;
@@ -65,8 +67,8 @@ export const nav = styled.nav`
 
     transform: ${({ open }) => (open ? "translateX(0)" : "translateX(100%)")};
     opacity: ${({ open }) => (open ? "1" : "0")};
-    transition: transform 0.5s ease, opacity 0.5s ease;
-
+    transition: right 1990ms ease, transform 500ms ease, opacity 500ms ease;
+    
     ul {
         display: flex;
         flex-direction: column;

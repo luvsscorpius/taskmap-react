@@ -17,6 +17,7 @@ export const lightTheme = {
         inputColor: brand.navy,
         headerFontColor: '#FFFFFF',
         border: '#E4E4E4',
+        gridLine: '#ECEBE8'
     }
 }
 
@@ -34,5 +35,6 @@ export const darkTheme = {
         inputColor: '#CCCCCC',
         headerFontColor: '#FFFFFF',
         border: '#333333',
+        gridLine: '#222222',
     }
 }

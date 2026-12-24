@@ -33,11 +33,11 @@ export const buttonContent = styled.div`
         &:before {
             position: absolute;
             content: '';
-            height: 22px;
-            width: 22px;
-            left: 4px;
-            bottom: 4px;
-            background-color: #000;
+            height: 30px;
+            width: 30px;
+            left: 0px;
+            bottom: 0px;
+            background-color: ${(props) => props.theme.colors.btnColor};
             transition: .4s;
             border-radius: 50%;
         }
@@ -60,5 +60,6 @@ export const buttonContent = styled.div`
         svg {
             width: 20px;
             height: 20px;
+            color: ${(props) => props.theme.colors.headerFontColor};
         }
 `
